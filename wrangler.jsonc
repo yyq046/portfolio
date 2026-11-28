@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "luo-xiaotong-portfolio",
+  "name": "portfolio",
+  "account_id": "bfd803aafce50041857cd06283ec3a7f",
   "main": "worker/cloudflare.ts",
   "compatibility_date": "2026-05-15",
   "compatibility_flags": ["nodejs_compat"],
@@ -14,7 +15,7 @@
   "d1_databases": [{
     "binding": "DB",
     "database_name": "luo-portfolio-db",
-    "database_id": "00000000-0000-4000-8000-000000000000",
+    "database_id": "4e66bee3-9c1d-4ca9-b87e-2ee70ae1781d",
     "migrations_dir": "drizzle"
   }],
   "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "luo-portfolio-media" }],

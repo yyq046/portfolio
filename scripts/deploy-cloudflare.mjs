@@ -1,18 +1,19 @@
-import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
+import { verifyCloudflareConfig } from "./verify-cloudflare-config.mjs";
 
-const config = JSON.parse(readFileSync("dist/server/wrangler.json", "utf8"));
-const db = config.d1_databases?.find((item) => item.binding === "DB");
-if (!db?.database_id || db.database_id.startsWith("00000000-")) {
-  throw new Error("Configure the real D1 database_id in wrangler.jsonc before deployment.");
+const args = process.argv.slice(2);
+if (args.some((arg) => arg !== "--dry-run")) {
+  throw new Error("Only --dry-run is supported.");
 }
-if (config.vars?.AUTH_PROVIDER !== "cloudflare-access" || config.assets?.run_worker_first !== true) {
-  throw new Error("The Cloudflare build must enforce Access for pages and assets.");
-}
-for (const args of [
+// Fail before any remote operation if the build points at duplicate/wrong bindings.
+verifyCloudflareConfig();
+const commands = args.includes("--dry-run") ? [
+  ["deploy", "--dry-run", "--config", "dist/server/wrangler.json"],
+] : [
   ["d1", "migrations", "apply", "DB", "--remote", "--config", "wrangler.jsonc"],
   ["deploy", "--config", "dist/server/wrangler.json"],
-]) {
+];
+for (const args of commands) {
   const result = spawnSync(process.execPath, ["node_modules/wrangler/bin/wrangler.js", ...args], {
     stdio: "inherit", env: { ...process.env, WRANGLER_SEND_METRICS: "false" },
   });
