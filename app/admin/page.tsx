@@ -5,6 +5,7 @@ import {
 } from "../chatgpt-auth";
 import { getContent, isAdmin } from "../../lib/server";
 import Admin from "./panel";
+import { env } from "cloudflare:workers";
 export const dynamic = "force-dynamic";
 export default async function Page() {
   const user = await getChatGPTUser();
@@ -22,7 +23,7 @@ export default async function Page() {
           href={chatGPTSignInPath("/admin")}
           target="_top"
         >
-          使用 ChatGPT 安全登录
+          {env.AUTH_PROVIDER === "cloudflare-access" ? "使用邮箱安全登录" : "使用 ChatGPT 安全登录"}
         </a>
         <a className="underlink" href="/">
           返回作品集

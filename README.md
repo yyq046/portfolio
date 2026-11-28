@@ -2,6 +2,8 @@
 
 ## 网站与源码
 
+正在准备独立 Cloudflare Workers 部署，配置和更新流程见 [CLOUDFLARE.md](./CLOUDFLARE.md)。在完成 Cloudflare 授权、数据迁移和 Git 集成前，以下原 Sites 地址继续使用。
+
 - 网站地址：[罗晓彤 · 个人创意作品集](https://luo-xiaotong-creative-archive.savorysquid2052.chatgpt.site/)
 - 源码仓库：[yyq046/portfolio](https://github.com/yyq046/portfolio)
 - 本次同步对应已恢复的 Sites 第 12 版，源提交为 `a5e2773b3833ace6472d1be1c87f109bec6a3984`，保留绿色便签调整前的位置。
