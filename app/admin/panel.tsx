@@ -134,7 +134,12 @@ function fresh(): Item {
   };
 }
 async function json(url: string, options?: RequestInit) {
-  const r = await fetch(url, options);
+  const headers = new Headers(options?.headers);
+  headers.set("Accept", "application/json");
+  const r = await fetch(url, { ...options, headers });
+  if (!r.headers.get("Content-Type")?.includes("application/json")) {
+    throw new Error(`服务器返回了非 JSON 响应（HTTP ${r.status}），请刷新登录后重试。`);
+  }
   const data: any = await r.json();
   if (!r.ok) throw new Error(data.error || "请求失败");
   return data;

@@ -16,6 +16,7 @@ import { applyCoverPhotoRevisions } from "./cover-photo-revisions";
 import { applySocialPresentationUpdate } from "./social-presentation-update";
 import { applySelectedWorkRemovals } from "./selected-work-removals";
 import { pocketBayAdmin } from "./pocketbay-auth.mjs";
+import { checkRequestOrigin } from "./request-origin.mjs";
 export const db = () => {
   if (!env.DB) throw new Error("数据库未绑定");
   return env.DB;
@@ -231,9 +232,7 @@ export function upsert(table: Table, it: Item) {
     );
 }
 export function checkOrigin(req: Request) {
-  const origin = req.headers.get("origin");
-  if (origin && origin !== new URL(req.url).origin)
-    throw new Error("FORBIDDEN");
+  checkRequestOrigin(req, env);
 }
 export function errorResponse(e: unknown) {
   const msg = e instanceof Error ? e.message : "操作失败";

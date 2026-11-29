@@ -14,8 +14,10 @@ const statePath = pocketBay ? path.join(process.env.POCKETBAY_DATA_DIR, "wrangle
 const bindings = pocketBay ? ["--var", "AUTH_PROVIDER:pocketbay"] : [];
 // A runtime setting takes precedence over the deployment's Wrangler binding.
 // An explicitly empty value revokes the binding; an absent value preserves it.
-if (pocketBay && process.env.POCKETBAY_ADMIN_ID !== undefined) {
-  bindings.push("--var", `POCKETBAY_ADMIN_ID:${process.env.POCKETBAY_ADMIN_ID}`);
+for (const name of ["POCKETBAY_ADMIN_ID", "POCKETBAY_ALLOWED_ORIGINS"]) {
+  if (pocketBay && process.env[name] !== undefined) {
+    bindings.push("--var", `${name}:${process.env[name]}`);
+  }
 }
 const wrangler = fileURLToPath(new URL("../node_modules/wrangler/bin/wrangler.js", import.meta.url));
 
