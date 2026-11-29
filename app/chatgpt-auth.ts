@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { env } from "cloudflare:workers";
 import { verifyAccessIdentity } from "../lib/cloudflare-access.mjs";
+import { pocketBayIdentity } from "../lib/pocketbay-auth.mjs";
 
 export type ChatGPTUser = {
   userId: string;
@@ -22,6 +23,9 @@ const CALLBACK_PATH = "/callback";
 
 export async function getChatGPTUser(): Promise<ChatGPTUser | null> {
   const requestHeaders = await headers();
+  if (env.AUTH_PROVIDER === "pocketbay") {
+    return pocketBayIdentity(requestHeaders, env);
+  }
   if (env.AUTH_PROVIDER === "cloudflare-access") {
     return verifyAccessIdentity(requestHeaders.get("cf-access-jwt-assertion"), env);
   }

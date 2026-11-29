@@ -15,12 +15,14 @@ import { applyProfilePhoto } from "./profile-photo-update";
 import { applyCoverPhotoRevisions } from "./cover-photo-revisions";
 import { applySocialPresentationUpdate } from "./social-presentation-update";
 import { applySelectedWorkRemovals } from "./selected-work-removals";
+import { pocketBayAdmin } from "./pocketbay-auth.mjs";
 export const db = () => {
   if (!env.DB) throw new Error("数据库未绑定");
   return env.DB;
 };
 export async function isAdmin() {
   const user = await getChatGPTUser();
+  if (env.AUTH_PROVIDER === "pocketbay") return pocketBayAdmin(user, env);
   const emails = ((env as any).ADMIN_EMAILS || "")
     .split(",")
     .map((x: string) => x.trim().toLowerCase())
