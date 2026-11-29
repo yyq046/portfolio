@@ -11,8 +11,12 @@ if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) {
 
 const pocketBay = Boolean(process.env.POCKETBAY_DATA_DIR);
 const statePath = pocketBay ? path.join(process.env.POCKETBAY_DATA_DIR, "wrangler") : ".wrangler/state";
-const bindings = pocketBay ? ["--var", "AUTH_PROVIDER:pocketbay",
-  "--var", `POCKETBAY_ADMIN_ID:${process.env.POCKETBAY_ADMIN_ID || ""}`] : [];
+const bindings = pocketBay ? ["--var", "AUTH_PROVIDER:pocketbay"] : [];
+// A runtime setting takes precedence over the deployment's Wrangler binding.
+// An explicitly empty value revokes the binding; an absent value preserves it.
+if (pocketBay && process.env.POCKETBAY_ADMIN_ID !== undefined) {
+  bindings.push("--var", `POCKETBAY_ADMIN_ID:${process.env.POCKETBAY_ADMIN_ID}`);
+}
 const wrangler = fileURLToPath(new URL("../node_modules/wrangler/bin/wrangler.js", import.meta.url));
 
 if (pocketBay) {
